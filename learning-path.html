@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Codix | Learning Path</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cairo', sans-serif; background: #fff; color: #1e293b; line-height: 1.5; }
+    .container { max-width: 1280px; margin: auto; padding: 20px; }
+    img { max-width: 100%; height: auto; display: block; }
+    .main-header { background: white; position: sticky; top: 0; border-bottom: 1px solid #eef2ff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .logo { font-size: 1.6rem; font-weight: 800; background: linear-gradient(135deg,#6d28d9,#3b82f6); -webkit-background-clip: text; background-clip: text; color: transparent; text-decoration: none; }
+    .nav-links { display: none; gap: 24px; }
+    .nav-links a { text-decoration: none; font-weight: 600; color: #1e293b; }
+    .nav-links a.active { color: #7c3aed; }
+    .btn { display: inline-block; padding: 6px 16px; border-radius: 60px; text-decoration: none; font-weight: 600; margin: 0 4px; }
+    .btn-outline { border: 1px solid #7c3aed; color: #7c3aed; background: transparent; }
+    .btn-primary { background: #7c3aed; color: white; }
+    .mobile-menu { display: block; font-size: 1.6rem; cursor: pointer; }
+    .roadmap { display: flex; flex-direction: column; gap: 30px; margin-top: 40px; }
+    .stage { background: white; border-radius: 28px; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border-top: 5px solid #7c3aed; }
+    .stage-img { width: 100%; height: 180px; object-fit: cover; border-radius: 20px; margin-bottom: 16px; background: #f1f5f9; }
+    .stage-title { font-size: 1.8rem; font-weight: 800; color: #7c3aed; text-align: center; }
+    .stage-age { background: #ede9fe; display: inline-block; padding: 4px 16px; border-radius: 40px; margin: 10px auto; width: fit-content; }
+    .level { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #eef2ff; }
+    .cert { background: #7c3aed10; display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.7rem; color: #7c3aed; margin-top: 6px; }
+    .badge { background: #f5f3ff; padding: 12px; border-radius: 20px; text-align: center; font-weight: 700; color: #7c3aed; margin-top: 16px; }
+    footer { background: #0f172a; color: #cbd5e1; padding: 30px 0; text-align: center; margin-top: 40px; }
+    .text-center { text-align: center; }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .mobile-menu { display: none; }
+      .roadmap { flex-direction: row; }
+      .stage { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+<header class="main-header">
+  <a href="index.html" class="logo">CODIX</a>
+  <div class="nav-links">
+    <a href="index.html" id="navHome">الرئيسية</a>
+    <a href="learning-path.html" class="active" id="navPath">المسار التعليمي</a>
+    <a href="index.html#projects" id="navProjects">مشاريع الطلاب</a>
+    <a href="index.html#parents" id="navParents">آراء أولياء الأمور</a>
+    <a href="index.html#contact" id="navContact">تواصل معنا</a>
+  </div>
+  <div>
+    <a href="index.html" id="freeTrialBtn" class="btn btn-outline">حصة مجانية</a>
+    <a href="index.html" id="placementBtn" class="btn btn-primary">تحديد المستوى</a>
+    <div class="mobile-menu" onclick="alert('القائمة الرئيسية في الصفحة الرئيسية')">☰</div>
+  </div>
+</header>
+
+<main class="container">
+  <h1 class="text-center" id="pageTitle">المسار التعليمي في Codix</h1>
+  <p class="text-center" id="pageSubtitle" style="margin-bottom: 20px;">رحلة معتمدة من STEM الأمريكية وأكثر من 80 دولة</p>
+  <div class="roadmap">
+    <div class="stage">
+      <img class="stage-img" src="./0.png" alt="Junior" onerror="this.src='https://placehold.co/600x400/f5f3ff/7c3aed?text=Junior'">
+      <div class="stage-title">JUNIOR</div>
+      <div class="stage-age" id="juniorAge">عمر 7 - 10 سنوات</div>
+      <div class="level"><strong id="juniorL1">المستوى 1: أساسيات البرمجة</strong><br><span class="cert" id="juniorCert1">شهادة معتمدة</span></div>
+      <div class="level"><strong id="juniorL2">المستوى 2: App Inventor</strong><br><span class="cert" id="juniorCert2">شهادة معتمدة</span></div>
+      <div class="level"><strong id="juniorL3">المستوى 3: AI والروبوتات</strong><br><span class="cert" id="juniorCert3">شهادة معتمدة</span></div>
+      <div class="badge" id="juniorBadge">شهادة Junior STEM معتمدة</div>
+    </div>
+    <div class="stage">
+      <img class="stage-img" src="./5.png" alt="Senior" onerror="this.src='https://placehold.co/600x400/f5f3ff/7c3aed?text=Senior'">
+      <div class="stage-title">SENIOR</div>
+      <div class="stage-age" id="seniorAge">عمر 10 - 14 سنوات</div>
+      <div class="level"><strong id="seniorL1">المستوى 1: Python Foundations</strong><br><span class="cert" id="seniorCert1">شهادة معتمدة</span></div>
+      <div class="level"><strong id="seniorL2">المستوى 2: Python Intermediate</strong><br><span class="cert" id="seniorCert2">شهادة معتمدة</span></div>
+      <div class="level"><strong id="seniorL3">المستوى 3: Python Advanced</strong><br><span class="cert" id="seniorCert3">شهادة معتمدة</span></div>
+      <div class="badge" id="seniorBadge">شهادة Senior STEM معتمدة</div>
+    </div>
+    <div class="stage">
+      <img class="stage-img" src="./0.png" alt="Expert" onerror="this.src='https://placehold.co/600x400/f5f3ff/7c3aed?text=Expert'">
+      <div class="stage-title">EXPERT</div>
+      <div class="stage-age" id="expertAge">عمر 14 - 18 سنوات</div>
+      <div class="level"><strong id="expertL1">مسار الذكاء الاصطناعي</strong><br><span class="cert" id="expertCert1">شهادة احترافية</span></div>
+      <div class="level"><strong id="expertL2">مسار الروبوتات المتقدمة</strong><br><span class="cert" id="expertCert2">شهادة احترافية</span></div>
+      <div class="level"><strong id="expertL3">المسار المهني</strong><br><span class="cert" id="expertCert3">بورتفوليو + تدريب</span></div>
+      <div class="badge" id="expertBadge">شهادة Expert + تدريب مهني</div>
+    </div>
+  </div>
+  <div style="margin-top:40px; background:#f8fafc; border-radius:28px; padding:20px; text-align:center;">
+    <h3 id="globalTitle">معتمد عالمياً</h3>
+    <p id="globalDesc">شهادات Codix معتمدة من STEM.org في أمريكا وأكثر من 80 دولة</p>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p id="footerAddress">📍 بنها - شارع الأهرام - عمارة لابوار - الدور التاسع</p>
+    <p id="footerPhone">📱 01113318604</p>
+    <p id="footerCopy">© 2025 كودكس - أكاديمية STEM معتمدة</p>
+  </div>
+</footer>
+
+<script>
+  // Synchronize language with localStorage
+  let isArabic = true;
+
+  function applyLanguageFromStorage() {
+    const saved = localStorage.getItem('codixLang');
+    if (saved === 'en') {
+      isArabic = false;
+      setEnglish();
+    } else {
+      isArabic = true;
+      setArabic();
+    }
+  }
+
+  function setArabic() {
+    document.documentElement.setAttribute('dir', 'rtl');
+    document.documentElement.setAttribute('lang', 'ar');
+    document.getElementById('navHome').textContent = 'الرئيسية';
+    document.getElementById('navPath').textContent = 'المسار التعليمي';
+    document.getElementById('navProjects').textContent = 'مشاريع الطلاب';
+    document.getElementById('navParents').textContent = 'آراء أولياء الأمور';
+    document.getElementById('navContact').textContent = 'تواصل معنا';
+    document.getElementById('freeTrialBtn').textContent = 'حصة مجانية';
+    document.getElementById('placementBtn').textContent = 'تحديد المستوى';
+    document.getElementById('pageTitle').textContent = 'المسار التعليمي في Codix';
+    document.getElementById('pageSubtitle').textContent = 'رحلة معتمدة من STEM الأمريكية وأكثر من 80 دولة';
+    document.getElementById('juniorAge').textContent = 'عمر 7 - 10 سنوات';
+    document.getElementById('juniorL1').innerHTML = 'المستوى 1: أساسيات البرمجة<br><span class="cert">شهادة معتمدة</span>';
+    document.getElementById('juniorL2').innerHTML = 'المستوى 2: App Inventor<br><span class="cert">شهادة معتمدة</span>';
+    document.getElementById('juniorL3').innerHTML = 'المستوى 3: AI والروبوتات<br><span class="cert">شهادة معتمدة</span>';
+    document.getElementById('juniorBadge').textContent = 'شهادة Junior STEM معتمدة';
+    document.getElementById('seniorAge').textContent = 'عمر 10 - 14 سنوات';
+    document.getElementById('seniorL1').innerHTML = 'المستوى 1: Python Foundations<br><span class="cert">شهادة معتمدة</span>';
+    document.getElementById('seniorL2').innerHTML = 'المستوى 2: Python Intermediate<br><span class="cert">شهادة معتمدة</span>';
+    document.getElementById('seniorL3').innerHTML = 'المستوى 3: Python Advanced<br><span class="cert">شهادة معتمدة</span>';
+    document.getElementById('seniorBadge').textContent = 'شهادة Senior STEM معتمدة';
+    document.getElementById('expertAge').textContent = 'عمر 14 - 18 سنوات';
+    document.getElementById('expertL1').innerHTML = 'مسار الذكاء الاصطناعي<br><span class="cert">شهادة احترافية</span>';
+    document.getElementById('expertL2').innerHTML = 'مسار الروبوتات المتقدمة<br><span class="cert">شهادة احترافية</span>';
+    document.getElementById('expertL3').innerHTML = 'المسار المهني<br><span class="cert">بورتفوليو + تدريب</span>';
+    document.getElementById('expertBadge').textContent = 'شهادة Expert + تدريب مهني';
+    document.getElementById('globalTitle').textContent = 'معتمد عالمياً';
+    document.getElementById('globalDesc').textContent = 'شهادات Codix معتمدة من STEM.org في أمريكا وأكثر من 80 دولة';
+    document.getElementById('footerAddress').innerHTML = '📍 بنها - شارع الأهرام - عمارة لابوار - الدور التاسع';
+    document.getElementById('footerPhone').innerHTML = '📱 01113318604';
+    document.getElementById('footerCopy').innerHTML = '© 2025 كودكس - أكاديمية STEM معتمدة';
+  }
+
+  function setEnglish() {
+    document.documentElement.setAttribute('dir', 'ltr');
+    document.documentElement.setAttribute('lang', 'en');
+    document.getElementById('navHome').textContent = 'Home';
+    document.getElementById('navPath').textContent = 'Learning Path';
+    document.getElementById('navProjects').textContent = 'Student Projects';
+    document.getElementById('navParents').textContent = 'Parents';
+    document.getElementById('navContact').textContent = 'Contact';
+    document.getElementById('freeTrialBtn').textContent = 'Free Trial';
+    document.getElementById('placementBtn').textContent = 'Placement Test';
+    document.getElementById('pageTitle').textContent = 'Codix Learning Path';
+    document.getElementById('pageSubtitle').textContent = 'An accredited journey from STEM.org USA and over 80 countries';
+    document.getElementById('juniorAge').textContent = 'Ages 7 - 10 years';
+    document.getElementById('juniorL1').innerHTML = 'Level 1: Basic Programming<br><span class="cert">Certified</span>';
+    document.getElementById('juniorL2').innerHTML = 'Level 2: App Inventor<br><span class="cert">Certified</span>';
+    document.getElementById('juniorL3').innerHTML = 'Level 3: AI & Robotics<br><span class="cert">Certified</span>';
+    document.getElementById('juniorBadge').textContent = 'Junior STEM Certificate';
+    document.getElementById('seniorAge').textContent = 'Ages 10 - 14 years';
+    document.getElementById('seniorL1').innerHTML = 'Level 1: Python Foundations<br><span class="cert">Certified</span>';
+    document.getElementById('seniorL2').innerHTML = 'Level 2: Python Intermediate<br><span class="cert">Certified</span>';
+    document.getElementById('seniorL3').innerHTML = 'Level 3: Python Advanced<br><span class="cert">Certified</span>';
+    document.getElementById('seniorBadge').textContent = 'Senior STEM Certificate';
+    document.getElementById('expertAge').textContent = 'Ages 14 - 18 years';
+    document.getElementById('expertL1').innerHTML = 'AI Track<br><span class="cert">Professional Certificate</span>';
+    document.getElementById('expertL2').innerHTML = 'Advanced Robotics<br><span class="cert">Professional Certificate</span>';
+    document.getElementById('expertL3').innerHTML = 'Career Track<br><span class="cert">Portfolio + Training</span>';
+    document.getElementById('expertBadge').textContent = 'Expert Certificate + Career Training';
+    document.getElementById('globalTitle').textContent = 'Globally Accredited';
+    document.getElementById('globalDesc').textContent = 'Codix certificates are accredited by STEM.org USA and recognized in over 80 countries.';
+    document.getElementById('footerAddress').innerHTML = '📍 Banha - Al Ahram Street - Labouar Building - 9th Floor';
+    document.getElementById('footerPhone').innerHTML = '📱 01113318604';
+    document.getElementById('footerCopy').innerHTML = '© 2025 Codix - STEM Accredited Academy';
+  }
+
+  // Watch for storage changes (optional, but good)
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'codixLang') {
+      if (e.newValue === 'en') setEnglish();
+      else setArabic();
+    }
+  });
+
+  applyLanguageFromStorage();
+</script>
+</body>
+</html>

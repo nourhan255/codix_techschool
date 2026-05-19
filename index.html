@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Codix | أكاديمية STEM معتمدة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cairo', sans-serif; background: #fff; color: #1e293b; line-height: 1.5; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+    img { max-width: 100%; height: auto; display: block; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; line-height: 1.3; }
+    h2 { font-size: 1.6rem; margin-bottom: 1.2rem; position: relative; display: inline-block; }
+    h2:after { content: ''; position: absolute; bottom: -8px; right: 0; width: 50px; height: 3px; background: #7c3aed; border-radius: 4px; }
+    .section { padding: 50px 0; border-bottom: 1px solid #f1f5f9; }
+    .btn { display: inline-block; padding: 10px 20px; border-radius: 60px; font-weight: 600; text-decoration: none; transition: 0.3s; font-size: 0.9rem; margin: 4px; }
+    .btn-primary { background: #7c3aed; color: white; border: none; }
+    .btn-primary:hover { background: #6d28d9; }
+    .btn-outline { border: 1.5px solid #7c3aed; color: #7c3aed; background: transparent; }
+    .btn-wa { background: #25D366; color: white; border: none; }
+    .btn-wa:hover { background: #128C7E; }
+    .main-header { background: white; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #eef2ff; }
+    .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; max-width: 1280px; margin: 0 auto; }
+    .logo { font-size: 1.6rem; font-weight: 800; text-decoration: none; background: linear-gradient(135deg, #6d28d9, #3b82f6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .nav-links { display: none; gap: 24px; }
+    .nav-links a { text-decoration: none; font-weight: 600; color: #1e293b; transition: color 0.2s; }
+    .nav-links a:hover { color: #7c3aed; }
+    .nav-buttons { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .lang-switch { background: transparent; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 40px; cursor: pointer; font-family: inherit; font-size: 0.8rem; }
+    .mobile-menu { display: block; font-size: 1.6rem; cursor: pointer; }
+    .hero { display: flex; flex-direction: column; gap: 30px; padding: 40px 0; }
+    .hero-content { order: 1; }
+    .hero-image { order: 0; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.1); background: #f8fafc; }
+    .hero-image img { width: 100%; height: auto; max-height: 400px; object-fit: contain; background: #f8fafc; }
+    .trust-badge { display: inline-block; background: #ede9fe; padding: 4px 12px; border-radius: 40px; color: #7c3aed; font-weight: 600; font-size: 0.75rem; margin-bottom: 1rem; }
+    .stem-certificate { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 24px; padding: 16px; margin: 24px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .stem-certificate img { height: 70px; width: auto; }
+    .stem-text { flex: 1; }
+    .stem-text h3 { color: #7c3aed; font-size: 1.2rem; margin-bottom: 4px; }
+    .stat-row { background: #f5f3ff; border-radius: 40px; padding: 20px; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 16px; margin: 30px 0; }
+    .stat-number { font-size: 1.8rem; font-weight: 800; color: #7c3aed; }
+    .grid-3, .grid-2 { display: grid; gap: 24px; margin: 30px 0; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .card { background: white; border-radius: 24px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #eef2ff; }
+    .card-img, .project-img { width: 100%; height: 200px; object-fit: cover; border-radius: 16px; margin-bottom: 16px; background: #f1f5f9; display: block; }
+    .testimonial-card { background: white; padding: 20px; border-radius: 20px; border-right: 4px solid #7c3aed; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    footer { background: #0f172a; color: #cbd5e1; padding: 40px 0 20px; margin-top: 40px; }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 24px; text-align: center; }
+    .footer-address { background: #1e293b; padding: 8px 12px; border-radius: 20px; display: inline-block; }
+    .floating-wa { position: fixed; bottom: 20px; left: 20px; background: #25D366; color: white; padding: 10px 18px; border-radius: 50px; text-decoration: none; font-weight: bold; z-index: 1000; font-size: 0.9rem; }
+    .mobile-drawer { position: fixed; top: 0; right: -280px; width: 260px; height: 100%; background: white; z-index: 200; padding: 30px 20px; transition: 0.3s; display: flex; flex-direction: column; gap: 20px; box-shadow: -2px 0 20px rgba(0,0,0,0.1); }
+    .mobile-drawer a { text-decoration: none; font-weight: 600; color: #1e293b; font-size: 1rem; padding: 8px 0; border-bottom: 1px solid #f0f2f5; }
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 199; display: none; }
+    .bg-soft { background: #faf9fc; }
+    .text-center { text-align: center; }
+    @media (min-width: 768px) {
+      h1 { font-size: 2.5rem; } h2 { font-size: 1.8rem; } .section { padding: 70px 0; }
+      .hero { flex-direction: row; } .hero-content { order: 0; } .hero-image { order: 1; }
+      .hero-image img { max-height: 450px; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); } .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(4, 1fr); text-align: right; }
+      .nav-links { display: flex; } .mobile-menu { display: none; }
+      .stem-certificate { padding: 20px 28px; } .stem-certificate img { height: 85px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="main-header">
+  <div class="nav-container">
+    <a href="index.html" class="logo">CODIX</a>
+    <div class="nav-links">
+      <a href="#home" id="navHome">الرئيسية</a>
+      <a href="learning-path.html" id="navPath">المسار التعليمي</a>
+      <a href="#projects" id="navProjects">مشاريع الطلاب</a>
+      <a href="#parents" id="navParents">آراء أولياء الأمور</a>
+      <a href="#contact" id="navContact">تواصل معنا</a>
+    </div>
+    <div class="nav-buttons">
+      <button class="lang-switch" id="langBtn" onclick="toggleLanguage()">English</button>
+      <a href="#" class="btn btn-outline" id="freeTrialBtn" onclick="openWhatsAppTrial(event)">حصة مجانية</a>
+      <a href="#" class="btn btn-primary" id="placementBtn" onclick="openWhatsAppPlacement(event)">تحديد المستوى</a>
+      <div class="mobile-menu" onclick="toggleMobileMenu()">☰</div>
+    </div>
+  </div>
+</header>
+
+<div id="mobileDrawer" class="mobile-drawer">
+  <div style="align-self:flex-end; font-size:1.6rem; cursor:pointer;" onclick="closeMobileMenu()">×</div>
+  <a href="#home" onclick="closeMobileMenu()" id="mobileHome">الرئيسية</a>
+  <a href="learning-path.html" onclick="closeMobileMenu()" id="mobilePath">المسار التعليمي</a>
+  <a href="#projects" onclick="closeMobileMenu()" id="mobileProjects">مشاريع الطلاب</a>
+  <a href="#parents" onclick="closeMobileMenu()" id="mobileParents">آراء أولياء الأمور</a>
+  <a href="#contact" onclick="closeMobileMenu()" id="mobileContact">تواصل معنا</a>
+  <hr>
+  <a href="#" onclick="openWhatsAppTrial(event); closeMobileMenu()" id="mobileFreeTrial">حصة مجانية</a>
+  <a href="#" onclick="openWhatsAppPlacement(event); closeMobileMenu()" id="mobilePlacement">تحديد المستوى</a>
+</div>
+<div id="overlay" class="overlay" onclick="closeMobileMenu()"></div>
+
+<main>
+  <section id="home" class="hero container">
+    <div class="hero-content">
+      <div class="trust-badge" id="trustBadge">أكاديمية معتمدة عالمياً</div>
+      <h1 id="heroTitle">اصنع من طفلك عبقري التكنولوجيا القادم</h1>
+      <p id="heroSubtitle" style="margin-bottom:1.2rem; color:#475569;">مناهج عالمية لتعليم الأطفال (من 7 لـ 18 سنة) مهارات البرمجة، الروبوتات، وبناء المشاريع خطوة بخطوة.</p>
+      <div>
+        <a href="#" class="btn btn-primary" id="heroFreeTrial" onclick="openWhatsAppTrial(event)">ابدأ رحلة طفلك مجاناً</a>
+        <a href="#" class="btn btn-wa" id="heroPlacement" onclick="openWhatsAppPlacement(event)">اختبار تحديد المستوى</a>
+      </div>
+      <div class="stem-certificate">
+        <img src="./stem-certified-badge.png" alt="STEM Badge" onerror="this.src='https://placehold.co/200x80/f5f3ff/7c3aed?text=STEM+Badge'">
+        <div class="stem-text">
+          <h3 id="stemTitle">شهادة أمريكية معتمدة دولياً</h3>
+          <p id="stemDesc">مناهجنا معتمدة من STEM.org. يحصل طفلك على شهادة معترف بها في 80 دولة تفتح له أبواب المسابقات العالمية.</p>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div><div class="stat-number">+1200</div><div id="statStudents">طالب</div></div>
+        <div><div class="stat-number">+3500</div><div id="statProjects">مشروع</div></div>
+        <div><div class="stat-number">80+</div><div id="statCountries">دولة</div></div>
+        <div><div class="stat-number">STEM</div><div id="statCert">معتمدة</div></div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="./0.png" alt="طالبة مصرية" onerror="this.src='https://placehold.co/800x500/f5f3ff/7c3aed?text=0.png'">
+    </div>
+  </section>
+
+  <section class="container">
+    <h2 class="text-center" id="trustTitle">لماذا يثق أولياء الأمور في Codix؟</h2>
+    <div class="grid-3">
+      <div class="card"><img class="card-img" src="./5.png" alt="students" onerror="this.src='https://placehold.co/600x400/f5f3ff/7c3aed?text=5.png'"><h3 id="trust1Title">تعلم عملي</h3><p id="trust1Desc">كل طفل يبني مشروعه بنفسه بأدوات حقيقية تحت إشراف متخصصين.</p></div>
+      <div class="card"><img class="card-img" src="./0.png" alt="coding" onerror="this.src='https://placehold.co/600x400/f5f3ff/7c3aed?text=0.png'"><h3 id="trust2Title">مشاريع حقيقية</h3><p id="trust2Desc">من ترشيد المياه إلى أنظمة الأمان، طلابنا يبتكرون حلولاً لمشاكل واقعية.</p></div>
+      <div class="card"><img class="card-img" src="./5.png" alt="classroom" onerror="this.src='https://placehold.co/600x400/f5f3ff/7c3aed?text=5.png'"><h3 id="trust3Title">متابعة مستمرة</h3><p id="trust3Desc">تقارير أسبوعية، ملف إنجازات رقمي، وتواصل مباشر مع أولياء الأمور.</p></div>
+    </div>
+  </section>
+
+  <section id="projects" class="container">
+    <h2 class="text-center" id="projectsTitle">مشاريع طلاب Codix تحل مشاكل حقيقية</h2>
+    <div class="grid-2">
+      <div class="card"><img class="project-img" src="./1.png" alt="security" onerror="this.src='https://placehold.co/600x400/f5f3ff/7c3aed?text=1.png'"><h3 id="proj1Title">أنظمة أمان ذكية للمنزل</h3><p id="proj1Desc">جهاز إنذار ذكي يرسل إشعارات فورية عند اكتشاف الدخان أو اقتحام المنزل.</p></div>
+      <div class="card"><img class="project-img" src="./2.png" alt="smart class" onerror="this.src='https://placehold.co/600x400/f5f3ff/7c3aed?text=2.png'"><h3 id="proj2Title">فصول دراسية ذكية</h3><p id="proj2Desc">نظام لتحسين بيئة التعلم من خلال التحكم في الإضاءة وتتبع الحضور.</p></div>
+      <div class="card"><img class="project-img" src="./3.png" alt="elderly" onerror="this.src='https://placehold.co/600x400/f5f3ff/7c3aed?text=3.png'"><h3 id="proj3Title">أنظمة مساعدة لكبار السن</h3><p id="proj3Desc">جهاز تذكير بتناول الأدوية وزر طوارئ متصل بأفراد الأسرة.</p></div>
+      <div class="card"><img class="project-img" src="./4.png" alt="water" onerror="this.src='https://placehold.co/600x400/f5f3ff/7c3aed?text=4.png'"><h3 id="proj4Title">نظام ترشيد استهلاك المياه</h3><p id="proj4Desc">يستشعر التسرب ويغلق الصمام آلياً، يوفر أكثر من 35% من استهلاك المياه.</p></div>
+    </div>
+  </section>
+
+  <section id="parents" class="container">
+    <h2 class="text-center" id="testimonialsTitle">آراء أولياء الأمور</h2>
+    <div class="grid-3">
+      <div class="testimonial-card"><p style="font-size:1.8rem; color:#7c3aed;">"</p><p id="test1Text">ابني بقى عنده شغف حقيقي بالتكنولوجيا وبدأ يفكر بطريقة مختلفة.</p><strong id="test1Name">أم محمد، بنها</strong></div>
+      <div class="testimonial-card"><p style="font-size:1.8rem; color:#7c3aed;">"</p><p id="test2Text">المكان منظم جدًا والمتابعة ممتازة. ابني بقى يشرح لنا إزاي الروبوتات بتشتغل.</p><strong id="test2Name">أحمد، القاهرة</strong></div>
+      <div class="testimonial-card"><p style="font-size:1.8rem; color:#7c3aed;">"</p><p id="test3Text">أول مرة ألاقي مكان يعلم الأطفال التكنولوجيا بطريقة سهلة وممتعة واحترافية.</p><strong id="test3Name">أم سليم، السعودية</strong></div>
+    </div>
+  </section>
+
+  <section class="container" style="background:linear-gradient(135deg,#ede9fe,#fff); border-radius:32px; padding:40px 20px; margin:40px auto; text-align:center;">
+    <h2 id="ctaTitle">ابدأ مستقبل طفلك اليوم</h2>
+    <p id="ctaSub" style="margin:16px 0;">احجز تجربة مجانية واكتشف المسار المناسب لطفلك</p>
+    <div>
+      <a href="#" class="btn btn-primary" id="ctaFreeTrial" onclick="openWhatsAppTrial(event)">احجز تجربة مجانية</a>
+      <a href="#" class="btn btn-wa" id="ctaWhatsApp" onclick="openWhatsAppPlacement(event)">تواصل عبر واتساب</a>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h4 style="color:white;">CODIX</h4><p id="footerDesc">أكاديمية مصرية رائدة معتمدة من STEM.org في أمريكا.</p><div class="footer-address" id="footerAddress">📍 بنها - شارع الأهرام - عمارة لابوار - الدور التاسع</div><p id="footerPhone">📱 01113318604</p></div>
+      <div><h4 id="footerProgramsTitle">البرامج</h4><a href="learning-path.html" id="footerPathLink" style="color:#cbd5e1;">المسار التعليمي</a><br><a href="#projects" id="footerProjectsLink" style="color:#cbd5e1;">مشاريع الطلاب</a></div>
+      <div><h4 id="footerLinksTitle">روابط سريعة</h4><a href="#home" id="footerHomeLink" style="color:#cbd5e1;">الرئيسية</a><br><a href="learning-path.html" id="footerPathLink2" style="color:#cbd5e1;">المسار التعليمي</a></div>
+      <div><h4 id="footerSocialTitle">تابعنا</h4><a href="#" style="color:#cbd5e1;">فيسبوك</a><br><a href="#" style="color:#cbd5e1;">انستجرام</a></div>
+    </div>
+    <hr style="border-color:#334155; margin:20px 0;">
+    <p class="text-center" id="copyright">© 2025 كودكس - أكاديمية STEM معتمدة في أمريكا وأكثر من 80 دولة</p>
+  </div>
+</footer>
+
+<a href="#" class="floating-wa" id="floatingWA" onclick="openWhatsAppPlacement(event)">💬 واتساب</a>
+
+<script>
+  const phone = "201113318604";
+  let isArabic = true;
+
+  // Arabic and English texts objects (same as before, but I'll keep them inside the toggle function for clarity)
+  // We'll also add localStorage save/load
+
+  function applyLanguage() {
+    const storedLang = localStorage.getItem('codixLang');
+    if (storedLang === 'en') {
+      isArabic = false;
+    } else {
+      isArabic = true;
+    }
+    // Apply the language UI
+    toggleLanguage(false); // false means do not save again
+  }
+
+  function openWhatsApp(msg) { window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank'); }
+  function openWhatsAppPlacement(e) { e.preventDefault(); openWhatsApp(isArabic ? "مرحباً، أرغب في حجز اختبار تحديد مستوى لطفلي في أكاديمية Codix." : "Hello, I want to book a placement test for my child at Codix Academy."); }
+  function openWhatsAppTrial(e) { e.preventDefault(); openWhatsApp(isArabic ? "مرحباً، أرغب في حجز حصة مجانية لطفلي في Codix." : "Hello, I want to book a free trial class for my child at Codix."); }
+
+  function toggleLanguage(save = true) {
+    const html = document.documentElement;
+    const langBtn = document.getElementById('langBtn');
+    if (isArabic) {
+      // Switch to English
+      html.setAttribute('dir', 'ltr'); html.setAttribute('lang', 'en'); langBtn.textContent = 'العربية';
+      // Set English texts
+      document.getElementById('navHome').textContent = 'Home';
+      document.getElementById('navPath').textContent = 'Learning Path';
+      document.getElementById('navProjects').textContent = 'Student Projects';
+      document.getElementById('navParents').textContent = 'Parents';
+      document.getElementById('navContact').textContent = 'Contact';
+      document.getElementById('freeTrialBtn').textContent = 'Free Trial';
+      document.getElementById('placementBtn').textContent = 'Placement Test';
+      document.getElementById('trustBadge').textContent = 'Globally Accredited Academy';
+      document.getElementById('heroTitle').innerHTML = 'Make Your Child the Next Tech Genius';
+      document.getElementById('heroSubtitle').textContent = 'World-class curricula teaching children (ages 7-18) coding, robotics, and project-building step by step.';
+      document.getElementById('heroFreeTrial').textContent = 'Start Your Child\'s Journey Free';
+      document.getElementById('heroPlacement').textContent = 'Placement Test';
+      document.getElementById('stemTitle').textContent = 'American Internationally Accredited Certificate';
+      document.getElementById('stemDesc').textContent = 'Our curricula are accredited by STEM.org. Your child receives a certificate recognized in 80 countries, opening doors to global competitions.';
+      document.getElementById('statStudents').textContent = 'Students';
+      document.getElementById('statProjects').textContent = 'Projects';
+      document.getElementById('statCountries').textContent = 'Countries';
+      document.getElementById('statCert').textContent = 'Certified';
+      document.getElementById('trustTitle').textContent = 'Why Parents Trust Codix?';
+      document.getElementById('trust1Title').textContent = 'Hands-on Learning';
+      document.getElementById('trust1Desc').textContent = 'Every child builds their own project with real tools under expert supervision.';
+      document.getElementById('trust2Title').textContent = 'Real Projects';
+      document.getElementById('trust2Desc').textContent = 'From water conservation to security systems, our students create solutions for real problems.';
+      document.getElementById('trust3Title').textContent = 'Continuous Follow-up';
+      document.getElementById('trust3Desc').textContent = 'Weekly reports, digital portfolio, and direct communication with parents.';
+      document.getElementById('projectsTitle').textContent = 'Codix Student Projects Solve Real Problems';
+      document.getElementById('proj1Title').textContent = 'Smart Home Security';
+      document.getElementById('proj1Desc').textContent = 'Smart alarm sends instant notifications when smoke or intrusion is detected.';
+      document.getElementById('proj2Title').textContent = 'Smart Classroom';
+      document.getElementById('proj2Desc').textContent = 'System to improve learning environment through lighting control and attendance tracking.';
+      document.getElementById('proj3Title').textContent = 'Elderly Assistance';
+      document.getElementById('proj3Desc').textContent = 'Medication reminder device and emergency button connected to family members.';
+      document.getElementById('proj4Title').textContent = 'Smart Water Conservation';
+      document.getElementById('proj4Desc').textContent = 'Detects leaks and automatically closes the valve, saving over 35% of water consumption.';
+      document.getElementById('testimonialsTitle').textContent = 'Parent Testimonials';
+      document.getElementById('test1Text').textContent = 'My son has developed a real passion for technology and thinks differently now.';
+      document.getElementById('test1Name').innerHTML = 'Umm Mohamed, Banha';
+      document.getElementById('test2Text').textContent = 'Very organized place with excellent follow-up. My son explains how robots work.';
+      document.getElementById('test2Name').innerHTML = 'Ahmed, Cairo';
+      document.getElementById('test3Text').textContent = 'First time finding a place that teaches technology in an easy, fun, and professional way.';
+      document.getElementById('test3Name').innerHTML = 'Umm Salim, Saudi Arabia';
+      document.getElementById('ctaTitle').textContent = 'Start Your Child\'s Future Today';
+      document.getElementById('ctaSub').textContent = 'Book a free trial and discover the right path for your child';
+      document.getElementById('ctaFreeTrial').textContent = 'Book Free Trial';
+      document.getElementById('ctaWhatsApp').textContent = 'Contact via WhatsApp';
+      document.getElementById('footerDesc').textContent = 'A leading Egyptian academy certified by STEM.org in the USA.';
+      document.getElementById('footerAddress').innerHTML = '📍 Banha - Al Ahram Street - Labouar Building - 9th Floor';
+      document.getElementById('footerPhone').innerHTML = '📱 01113318604';
+      document.getElementById('footerProgramsTitle').textContent = 'Programs';
+      document.getElementById('footerPathLink').textContent = 'Learning Path';
+      document.getElementById('footerProjectsLink').textContent = 'Student Projects';
+      document.getElementById('footerLinksTitle').textContent = 'Quick Links';
+      document.getElementById('footerHomeLink').textContent = 'Home';
+      document.getElementById('footerPathLink2').textContent = 'Learning Path';
+      document.getElementById('footerSocialTitle').textContent = 'Follow Us';
+      document.getElementById('copyright').innerHTML = '© 2025 Codix - STEM Academy certified in the USA and over 80 countries';
+      document.getElementById('floatingWA').innerHTML = '💬 WhatsApp';
+      // Mobile drawer English
+      document.getElementById('mobileHome').textContent = 'Home';
+      document.getElementById('mobilePath').textContent = 'Learning Path';
+      document.getElementById('mobileProjects').textContent = 'Student Projects';
+      document.getElementById('mobileParents').textContent = 'Parents';
+      document.getElementById('mobileContact').textContent = 'Contact';
+      document.getElementById('mobileFreeTrial').textContent = 'Free Trial';
+      document.getElementById('mobilePlacement').textContent = 'Placement Test';
+      isArabic = false;
+      if (save) localStorage.setItem('codixLang', 'en');
+    } else {
+      // Switch to Arabic
+      html.setAttribute('dir', 'rtl'); html.setAttribute('lang', 'ar'); langBtn.textContent = 'English';
+      // Set Arabic texts
+      document.getElementById('navHome').textContent = 'الرئيسية';
+      document.getElementById('navPath').textContent = 'المسار التعليمي';
+      document.getElementById('navProjects').textContent = 'مشاريع الطلاب';
+      document.getElementById('navParents').textContent = 'آراء أولياء الأمور';
+      document.getElementById('navContact').textContent = 'تواصل معنا';
+      document.getElementById('freeTrialBtn').textContent = 'حصة مجانية';
+      document.getElementById('placementBtn').textContent = 'تحديد المستوى';
+      document.getElementById('trustBadge').textContent = 'أكاديمية معتمدة عالمياً';
+      document.getElementById('heroTitle').innerHTML = 'اصنع من طفلك عبقري التكنولوجيا القادم';
+      document.getElementById('heroSubtitle').textContent = 'مناهج عالمية لتعليم الأطفال (من 7 لـ 18 سنة) مهارات البرمجة، الروبوتات، وبناء المشاريع خطوة بخطوة.';
+      document.getElementById('heroFreeTrial').textContent = 'ابدأ رحلة طفلك مجاناً';
+      document.getElementById('heroPlacement').textContent = 'اختبار تحديد المستوى';
+      document.getElementById('stemTitle').textContent = 'شهادة أمريكية معتمدة دولياً';
+      document.getElementById('stemDesc').textContent = 'مناهجنا معتمدة من STEM.org. يحصل طفلك على شهادة معترف بها في 80 دولة تفتح له أبواب المسابقات العالمية.';
+      document.getElementById('statStudents').textContent = 'طالب';
+      document.getElementById('statProjects').textContent = 'مشروع';
+      document.getElementById('statCountries').textContent = 'دولة';
+      document.getElementById('statCert').textContent = 'معتمدة';
+      document.getElementById('trustTitle').textContent = 'لماذا يثق أولياء الأمور في Codix؟';
+      document.getElementById('trust1Title').textContent = 'تعلم عملي';
+      document.getElementById('trust1Desc').textContent = 'كل طفل يبني مشروعه بنفسه بأدوات حقيقية تحت إشراف متخصصين.';
+      document.getElementById('trust2Title').textContent = 'مشاريع حقيقية';
+      document.getElementById('trust2Desc').textContent = 'من ترشيد المياه إلى أنظمة الأمان، طلابنا يبتكرون حلولاً لمشاكل واقعية.';
+      document.getElementById('trust3Title').textContent = 'متابعة مستمرة';
+      document.getElementById('trust3Desc').textContent = 'تقارير أسبوعية، ملف إنجازات رقمي، وتواصل مباشر مع أولياء الأمور.';
+      document.getElementById('projectsTitle').textContent = 'مشاريع طلاب Codix تحل مشاكل حقيقية';
+      document.getElementById('proj1Title').textContent = 'أنظمة أمان ذكية للمنزل';
+      document.getElementById('proj1Desc').textContent = 'جهاز إنذار ذكي يرسل إشعارات فورية عند اكتشاف الدخان أو اقتحام المنزل.';
+      document.getElementById('proj2Title').textContent = 'فصول دراسية ذكية';
+      document.getElementById('proj2Desc').textContent = 'نظام لتحسين بيئة التعلم من خلال التحكم في الإضاءة وتتبع الحضور.';
+      document.getElementById('proj3Title').textContent = 'أنظمة مساعدة لكبار السن';
+      document.getElementById('proj3Desc').textContent = 'جهاز تذكير بتناول الأدوية وزر طوارئ متصل بأفراد الأسرة.';
+      document.getElementById('proj4Title').textContent = 'نظام ترشيد استهلاك المياه';
+      document.getElementById('proj4Desc').textContent = 'يستشعر التسرب ويغلق الصمام آلياً، يوفر أكثر من 35% من استهلاك المياه.';
+      document.getElementById('testimonialsTitle').textContent = 'آراء أولياء الأمور';
+      document.getElementById('test1Text').textContent = 'ابني بقى عنده شغف حقيقي بالتكنولوجيا وبدأ يفكر بطريقة مختلفة.';
+      document.getElementById('test1Name').innerHTML = 'أم محمد، بنها';
+      document.getElementById('test2Text').textContent = 'المكان منظم جدًا والمتابعة ممتازة. ابني بقى يشرح لنا إزاي الروبوتات بتشتغل.';
+      document.getElementById('test2Name').innerHTML = 'أحمد، القاهرة';
+      document.getElementById('test3Text').textContent = 'أول مرة ألاقي مكان يعلم الأطفال التكنولوجيا بطريقة سهلة وممتعة واحترافية.';
+      document.getElementById('test3Name').innerHTML = 'أم سليم، السعودية';
+      document.getElementById('ctaTitle').textContent = 'ابدأ مستقبل طفلك اليوم';
+      document.getElementById('ctaSub').textContent = 'احجز تجربة مجانية واكتشف المسار المناسب لطفلك';
+      document.getElementById('ctaFreeTrial').textContent = 'احجز تجربة مجانية';
+      document.getElementById('ctaWhatsApp').textContent = 'تواصل عبر واتساب';
+      document.getElementById('footerDesc').textContent = 'أكاديمية مصرية رائدة معتمدة من STEM.org في أمريكا.';
+      document.getElementById('footerAddress').innerHTML = '📍 بنها - شارع الأهرام - عمارة لابوار - الدور التاسع';
+      document.getElementById('footerPhone').innerHTML = '📱 01113318604';
+      document.getElementById('footerProgramsTitle').textContent = 'البرامج';
+      document.getElementById('footerPathLink').textContent = 'المسار التعليمي';
+      document.getElementById('footerProjectsLink').textContent = 'مشاريع الطلاب';
+      document.getElementById('footerLinksTitle').textContent = 'روابط سريعة';
+      document.getElementById('footerHomeLink').textContent = 'الرئيسية';
+      document.getElementById('footerPathLink2').textContent = 'المسار التعليمي';
+      document.getElementById('footerSocialTitle').textContent = 'تابعنا';
+      document.getElementById('copyright').innerHTML = '© 2025 كودكس - أكاديمية STEM معتمدة في أمريكا وأكثر من 80 دولة';
+      document.getElementById('floatingWA').innerHTML = '💬 واتساب';
+      // Mobile drawer Arabic
+      document.getElementById('mobileHome').textContent = 'الرئيسية';
+      document.getElementById('mobilePath').textContent = 'المسار التعليمي';
+      document.getElementById('mobileProjects').textContent = 'مشاريع الطلاب';
+      document.getElementById('mobileParents').textContent = 'آراء أولياء الأمور';
+      document.getElementById('mobileContact').textContent = 'تواصل معنا';
+      document.getElementById('mobileFreeTrial').textContent = 'حصة مجانية';
+      document.getElementById('mobilePlacement').textContent = 'تحديد المستوى';
+      isArabic = true;
+      if (save) localStorage.setItem('codixLang', 'ar');
+    }
+  }
+
+  function toggleMobileMenu() { document.getElementById('mobileDrawer').style.right = '0'; document.getElementById('overlay').style.display = 'block'; }
+  function closeMobileMenu() { document.getElementById('mobileDrawer').style.right = '-280px'; document.getElementById('overlay').style.display = 'none'; }
+
+  // Load saved language on page load
+  window.addEventListener('DOMContentLoaded', () => {
+    const savedLang = localStorage.getItem('codixLang');
+    if (savedLang === 'en') {
+      isArabic = false;
+      toggleLanguage(false);
+    } else {
+      isArabic = true;
+      toggleLanguage(false);
+    }
+  });
+</script>
+</body>
+</html>
